@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS // 01 | Ultimate Interactive Hub</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0c10; /* Smooth premium matte black */
+            color: #ffffff;
+            padding: 0 10%;
+            overflow-x: hidden;
+        }
+
+        /* Global Header Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #1f2833;
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #45f3ff;
+        }
+
+        .nav-links a {
+            color: #a8a8a8;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #45f3ff;
+        }
+
+        /* Multi-Level View Controller System */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .view-active {
+            display: block;
+        }
+
+        /* Hero Text Styles */
+        .hero {
+            text-align: center;
+            padding: 80px 0 40px 0;
+        }
+
+        .badge {
+            background-color: #1f2833;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: #45f3ff;
+            border: 1px solid rgba(69, 243, 255, 0.2);
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-top: 10px;
+            line-height: 1.2;
+        }
+
+        .highlight-text {
+            color: #45f3ff;
+        }
+
+        .hero p {
+            color: #c5c6c7;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 20px auto 40px auto;
+        }
+
+        /* Bento Box Layout Config */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+            padding-bottom: 80px;
+        }
+
+        .card {
+            background-color: #151922;
+            border: 1px solid #222936;
+            border-radius: 16px;
+            padding: 35px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: #45f3ff;
+            transform: translateY(-5px);
+        }
+
+        .card-wide {
+            grid-column: span 2;
+        }
+
+        .card-full {
+            grid-column: span 3;
+            cursor: default;
+        }
+
+        .card-full:hover {
+            border-color: #222936;
+            transform: none;
+        }
+
+        .card-disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .card-disabled:hover {
+            border-color: #222936;
+            transform: none;
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #45f3ff;
+            background-color: #1f2833;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .card p {
+            color: #a0a5b5;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .click-hint {
+            margin-top: auto;
+            font-size: 0.8rem;
+            color: #45f3ff;
+            font-weight: bold;
+            padding-top: 20px;
+        }
+
+        /* Deep Dive Content Structure Layout */
+        .deep-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            margin-top: 35px;
+            padding-bottom: 100px;
+        }
+
+        .guide-text-panel {
+            background-color: #151922;
+            border: 1px solid #222936;
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        /* Reference Image Card Placeholder */
+        .image-preview-card {
+            background-color: #151922;
+            border: 2px dashed #222936;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .image-placeholder-icon {
+            font-size: 3rem;
+            color: #222936;
+            margin-bottom: 15px;
+        }
+
+        /* Text Block Content Rules */
+        .intro-block {
+            background-color: #151922;
+            border-left: 4px solid #45f3ff;
+            padding: 30px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            color: #c5c6c7;
+            font-size: 1.05rem;
+        }
+
+        .intro-block strong {
+            color: #ffffff;
+        }
+
+        .subsection-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            color: #ffffff;
+            border-bottom: 1px solid #222936;
+            padding-bottom: 10px;
+        }
+
+        /* Global Back Navigation Rules */
+        .back-bar {
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .back-link {
+            color: #a8a8a8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #45f3ff;
+        }
+
+        /* Lists Inside Cards */
+        .info-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .info-list li {
+            color: #c5c6c7;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-list li strong {
+            color: #45f3ff;
+        }
+
+        .info-list li::before {
+            content: "»";
+            position: absolute;
+            left: 0;
+            color: #45f3ff;
+            font-weight: bold;
+        }
+
+        /* FAQ Accordion Styling Rules */
+        .faq-item {
+            border-bottom: 1px solid #222936;
+            padding: 20px 0;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .faq-answer {
+            color: #a0a5b5;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header Matrix -->
+    <header class="navbar">
+        <div class="logo" onclick="showView('homepage')">NEXUS // 01</div>
+        <nav class="nav-links">
+            <a onclick="showView('about-page')">About Us</a>
+            <a onclick="showView('disciplines-menu')">Disciplines</a>
+            <a onclick="showView('faq-page')">FAQs</a>
+        </nav>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 1: MAIN HOMEPAGE ENTRY               -->
+    <!-- ========================================== -->
+    <div id="homepage" class="view-section view-active">
+        <section class="hero">
+            <span class="badge">NEXUS INTERFACE INITIALIZED</span>
+            <h1>The Blueprint of Precision <br>and <span class="highlight-text">Raw Discipline</span></h1>
+            <p>Welcome to the master control directory. Access our philosophy, execution guides, and training frameworks below.</p>
+        </section>
+
+        <section class="grid-container">
+            <div class="card" onclick="showView('about-page')">
+                <span class="card-tag">NODE // 01</span>
+                <h3>The Manifest: About Us</h3>
+                <p>Unlocking the philosophy behind our execution. Learn our commitment to high contrast design, physical evolution, and complete self-discipline.</p>
+                <div class="click-hint">READ PROFILE MASTER LOG →</div>
+            </div>
+
+            <div class="card card-wide" onclick="showView('disciplines-menu')">
+                <span class="card-tag">NODE // 02</span>
+                <h3>Core Disciplines Directory</h3>
+                <p>The centralized hub for visual blueprints and athletic conditioning files. Access detailed training manuals for Portraiture, Stippling Arrays, and Boxing Strategy.</p>
+                <div class="click-hint">EXPAND MASTER CAPABILITIES →</div>
+            </div>
+
+            <div class="card card-full" onclick="showView('faq-page')">
+                <span class="card-tag">NODE // 03</span>
+                <h3>System Protocols: FAQs</h3>
+                <p>Got inquiries about setup mechanics, training pacing thresholds, or shading systems? Access instant system overrides here.</p>
+                <div class="click-hint" style="text-align: center;">LAUNCH SECURITY DEEP FILES →</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 2: GENERAL ABOUT US VIEW             -->
+    <!-- ========================================== -->
+    <div id="about-page" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('homepage')">← RETURN TO CENTRAL TERMINAL</span></div>
+        <div class="hero" style="padding: 20px 0;">
+            <h1>The <span class="highlight-text">Manifesto</span></h1>
+        </div>
+        <div class="intro-block">
+            <strong>NEXUS // 01</strong> is a highly structured, anonymous digital workspace designed around a simple rule: <strong>Absolute Focus.</strong> We believe that mastery isn't achieved by chasing dozens of shallow interests, but by locking down a selected array of deep crafts and treating them with extreme technical respect.
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 2: GENERAL FAQ ACCORDION VIEW        -->
+    <!-- ========================================== -->
+    <div id="faq-page" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('homepage')">← RETURN TO CENTRAL TERMINAL</span></div>
+        <div class="hero" style="padding: 20px 0;">
+            <h1>System <span class="highlight-text">Overrides</span></h1>
+        </div>
+        <div class="card card-full" style="cursor: default;">
+            <div class="faq-item">
+                <div class="faq-question">Q: Who runs NEXUS // 01?</div>
+                <div class="faq-answer">A: This platform operates under an anonymous stealth handle dedicated entirely to showcasing high-level technical execution across art and athletic disciplines.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 2: CORE DISCIPLINES MENU             -->
+    <!-- ========================================== -->
+    <div id="disciplines-menu" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('homepage')">← BACK TO CENTRAL TERMINAL</span></div>
+        <div class="hero" style="padding: 20px 0;">
+            <h1>Active <span class="highlight-text">Capabilities</span></h1>
+            <p>Select a core discipline file below to launch step-by-step guidance tiers.</p>
+        </div>
+
+        <div class="grid-container">
+            <div class="card card-wide" onclick="showView('art-hub-menu')">
+                <span class="card-tag">SYSTEM BLOCK // 01-A</span>
+                <h3>Visual Architecture: Sketching & Stippling</h3>
+                <p>Complete execution archives for charcoal outlines, fine graphite portraits, and point-density stippling layers. Includes beginner tracks, adjustment logs, and pro contrast principles.</p>
+                <div class="click-hint">BOOT ART ARCHIVE TIERS →</div>
+            </div>
+
+            <!-- Boxing Card set to COMING SOON -->
+            <div class="card card-disabled">
+                <span class="card-tag">SYSTEM BLOCK // 01-B</span>
+                <h3>Tactical Force: Boxing Protocols</h3>
+                <p>System mapping for physical endurance thresholds, defensive posture execution, and ring spacing mechanics.</p>
+                <div class="click-hint" style="color: #ff4545;">COMING SOON</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 3: ART HUB VIEW (SUB-MENU)           -->
+    <!-- ========================================== -->
+    <div id="art-hub-menu" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('disciplines-menu')">← RETURN TO DISCIPLINES DIRECTORY</span></div>
+        <h2 class="section-title">Visual Architecture Arrays</h2>
+        <p class="section-subtitle">Select an engineering layer to expand documentation packages.</p>
+
+        <div class="grid-container">
+            <div class="card card-wide" onclick="showView('sketching-hub')">
+                <span class="card-tag">TIER ENGINE // 01</span>
+                <h3>Pencil Sketching Masterclasses</h3>
+                <p>Deploy progressive structural training paths. Features complete modules for beginners (step-by-step objects), skill-improvers, and pro-level high contrast rules.</p>
+                <div class="click-hint">ENGAGE SKETCHING GUIDES →</div>
+            </div>
+
+            <div class="card" onclick="showView('stippling-deepview')">
+                <span class="card-tag">TIER ENGINE // 02</span>
+                <h3>Stippling & Spatial Density</h3>
+                <p>Deep data logs tracking point-frequency shading methods. Learn how to convert simple mechanical ink dots into hyper-realistic gradient skins.</p>
+                <div class="click-hint">ENGAGE STIPPLING SCHEMATICS →</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 4: PENCIL SKETCHING CORE DIRECTORY   -->
+    <!-- ========================================== -->
+    <div id="sketching-hub" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('art-hub-menu')">← RETURN TO ART ARCHIVE LAYERS</span></div>
+        <h2 class="section-title">Pencil Sketching Class Tracks</h2>
+        <p class="section-subtitle">Select your technical tier to unlock specific rendering rules.</p>
+
+        <div class="grid-container">
+            <div class="card" onclick="showView('sketch-beginner-view')">
+                <span class="card-tag">MODULE TRACK // 01</span>
+                <h3>Beginner Blueprint Path</h3>
+                <p>From complete scratch to confident shapes. Learn the beauty of tracking shapes and execute step-by-step training cards for apples, features, hair, and spaces.</p>
+                <div class="click-hint">LOAD TRACK LOGS →</div>
+            </div>
+
+            <div class="card" onclick="showView('sketch-improver-view')">
+                <span class="card-tag">MODULE TRACK // 02</span>
+                <h3>Value & Texture Adjustments</h3>
+                <p>Engineered for those who can already sketch layout forms but want to level up their drawing accuracy, three-dimensional shading, and overall composition.</p>
+                <div class="click-hint">LOAD ADJUSTMENT FILE →</div>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">MODULE TRACK // 03</span>
+                <h3>Pro High-Contrast Rules</h3>
+                <p>How to command attention instantly. Using pure 8B graphite black-outs sitting next to clean, untouched white highlights to give portraits immense presence.</p>
+                <div class="click-hint">LOCK IN ADVANCED PROTOCOLS</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 5: DEEP SUB-TIER: BEGINNERS GUIDE    -->
+    <!-- ========================================== -->
+    <div id="sketch-beginner-view" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketching-hub')">← BACK TO SKETCHING TRACK OPTIONS</span></div>
+        <h2 class="section-title">The Beginner Blueprint Path</h2>
+        <p class="section-subtitle">Ground-zero documentation for geometric construction.</p>
+        
+        <div class="intro-block">
+            <strong>The Beauty of Freehand Sketching:</strong> Drawing is not a passive trick or random talent—it is the ultimate act of translation. It forces your brain to strip away what you *think* an object looks like and accurately record the raw intersections of light, contour, and geometric space. Picking up a pencil grants you absolute control over a completely silent blank canvas.
+        </div>
+
+        <div class="intro-block" style="background-color: #1a1e29; border-color: #45f3ff;">
+            <strong>Required Gear Matrix to Initialize:</strong><br>
+            • Light Drafting Layout Pencils (2H or H)<br>
+            • Heavy Render Pencils (4B, 6B, and dark 8B)<br>
+            • Mediums: Standard 120gsm fine-grain white paper sketchbook canvas.<br>
+            • Utility: Precision mono zero eraser block and paper blending stumps.
+        </div>
+
+        <h3 class="subsection-title">Sequential Step-by-Step Practical Training Cards</h3>
+        <div class="grid-container">
+            <div class="card" onclick="showView('step-apple')">
+                <span class="card-tag">STEP 01</span>
+                <h3>How to Sketch an Apple</h3>
+                <p>Block out raw structures, map light paths, and build realistic curvature transitions.</p>
+                <div class="click-hint">OPEN SINGLE STEP-BY-STEP MAP →</div>
+            </div>
+            <div class="card" onclick="showView('step-eyes')">
+                <span class="card-tag">STEP 02</span>
+                <h3>Rendering Deep Eyes</h3>
+                <p>Map almond geometry, lock pupils, and leave untouched specular highlights.</p>
+                <div class="click-hint">OPEN SINGLE STEP-BY-STEP MAP →</div>
+            </div>
+            <div class="card" onclick="showView('step-nose')">
+                <span class="card-tag">STEP 03</span>
+                <h3>Constructing the Nose</h3>
+                <p>Strip structure down to interlocking center bulb and nostril orbs.</p>
+                <div class="click-hint">OPEN SINGLE STEP-BY-STEP MAP →</div>
+            </div>
+            <div class="card" onclick="showView('step-faces')">
+                <span class="card-tag">STEP 04</span>
+                <h3>Structural Face Geometry</h3>
+                <p>Trace inverted egg outlines and establish proportional grid lines for facial alignment.</p>
+                <div class="click-hint">OPEN SINGLE STEP-BY-STEP MAP →</div>
+            </div>
+            <div class="card" onclick="showView('step-bodies')">
+                <span class="card-tag">STEP 05</span>
+                <h3>Proportions & Body Maps</h3>
+                <p>Unlock the architectural rules of the human skeletal 8-heads canvas ratio system.</p>
+                <div class="click-hint">OPEN SINGLE STEP-BY-STEP MAP →</div>
+            </div>
+            <div class="card" onclick="showView('step-hair')">
+                <span class="card-tag">STEP 06</span>
+                <h3>Flow & Hair Masses</h3>
+                <p>Render dynamic ribbons of stylized locks instead of flat line wire grids.</p>
+                <div class="click-hint">OPEN SINGLE STEP-BY-STEP MAP →</div>
+            </div>
+            <div class="card card-wide" onclick="showView('step-places')">
+                <span class="card-tag">STEP 07</span>
+                <h3>Environmental Horizon Places</h3>
+                <p>Establish perspective points and horizons to tilt lines cleanly into background scene depth.</p>
+                <div class="click-hint">OPEN SINGLE STEP-BY-STEP MAP →</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 6: DEEP-DIVE STEP PANELS             -->
+    <!-- ========================================== -->
+    
+    <!-- STEP 1: APPLE -->
+    <div id="step-apple" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketch-beginner-view')">← RETURN TO BEGINNER LIST</span></div>
+        <h2 class="section-title">Masterclass: Drawing the Apple</h2>
+        <p class="section-subtitle">A fundamental exercise in identifying form shadow shields.</p>
+        <div class="deep-container">
+            <div class="guide-text-panel">
+                <h3>Technical Breakdowns</h3>
+                <ul class="info-list">
+                    <li><strong>Step 1: The Contour Scaffolding</strong> Use an H pencil to lightly block out a boxy, asymmetric layout. Do not draw a circle; apples are irregular, wide at the top and tapered at the baseline.</li>
+                    <li><strong>Step 2: Anchor the Vector Source</strong> Draw a tiny arrow in the upper corner to point out your light source. This ensures your shadows stay perfectly consistent.</li>
+                    <li><strong>Step 3: Laying the Core Shadow</strong> Fill in a crescent field of dark gray along the opposite lower side. Leave a sliver of light gray at the very bottom edge to account for light bouncing off your desk surface.</li>
+                </ul>
+                <h3>Pro Value Tips</h3>
+                <p style="color: #a0a5b5;">To force an apple to pop off the paper like a 3D object, use a dark 6B pencil to anchor a crisp, sharp shadow patch immediately beneath the base of the apple.</p>
+            </div>
+            <div class="image-preview-card">
+                <img src="apple-reference.jpg" alt="Apple Reference Construction Sketch" style="max-width:100%; max-height:300px; border-radius:8px; display:block; margin-bottom:15px; border: 1px solid #222936;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-placeholder-container" style="display:none;"><div class="image-placeholder-icon">📷</div><h4>APPLE REFERENCE</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 2: EYES (Swapped to eyes-reference.png) -->
+    <div id="step-eyes" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketch-beginner-view')">← RETURN TO BEGINNER LIST</span></div>
+        <h2 class="section-title">Masterclass: Rendering Deep Eyes</h2>
+        <p class="section-subtitle">An advanced module in capturing depth and moisture reflection profiles.</p>
+        <div class="deep-container">
+            <div class="guide-text-panel">
+                <h3>Technical Breakdowns</h3>
+                <ul class="info-list">
+                    <li><strong>Step 1: The Almond Frame</strong> Sketch an organic, asymmetrical almond geometric polygon framework with light strokes.</li>
+                    <li><strong>Step 2: The Iris Horizon</strong> Map a circular iris. The upper eyelid always covers the top 1/3rd of the iris sphere.</li>
+                    <li><strong>Step 3: The Light Lock Reflection</strong> Outline a tiny circle or square box inside the pupil. Do not fill this zone in.</li>
+                    <li><strong>Step 4: The Core Pupils field</strong> Grab an 8B pencil and fill the remaining pupil area to deep velvet black right up against your untouched white highlight box.</li>
+                </ul>
+                <h3>Pro Value Tips</h3>
+                <p style="color: #a0a5b5;">The eyeball is a round sphere. Use a blending paper stump or soft light gray values to curve soft shadows along the upper corners of the white sclera area.</p>
+            </div>
+            <div class="image-preview-card">
+                <img src="eyes-reference.png" alt="Eyes Reference Construction Sketch" style="max-width:100%; max-height:300px; border-radius:8px; display:block; margin-bottom:15px; border: 1px solid #222936;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-placeholder-container" style="display:none;"><div class="image-placeholder-icon">📷</div><h4>EYES REFERENCE</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: NOSE -->
+    <div id="step-nose" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketch-beginner-view')">← RETURN TO BEGINNER LIST</span></div>
+        <h2 class="section-title">Masterclass: Constructing the Nose</h2>
+        <p class="section-subtitle">Breaking down central facial features into basic volumes.</p>
+        <div class="deep-container">
+            <div class="guide-text-panel">
+                <h3>Technical Breakdowns</h3>
+                <ul class="info-list">
+                    <li><strong>Step 1: The Three-Sphere Map</strong> Lightly sketch one large ball in the center for the tip, flanked by two smaller spheres on the left and right for the nostrils.</li>
+                    <li><strong>Step 2: Connect the Bridge</strong> Draw two parallel guidelines upward from the main bulb toward the brow line to structure the nose bridge.</li>
+                    <li><strong>Step 3: Lock the Under-Shadow</strong> Apply heavy dark values strictly underneath the main spheres to define the lower nose shelf. Keep the bridge bright.</li>
+                </ul>
+                <h3>Pro Value Tips</h3>
+                <p style="color: #a0a5b5;">Never draw harsh outlines down the sides of the nose bridge. Instead, use soft midtone values to block the side planes, leaving the absolute center line clean white.</p>
+            </div>
+            <div class="image-preview-card">
+                <img src="nose-reference.png" alt="Nose Reference Construction Sketch" style="max-width:100%; max-height:300px; border-radius:8px; display:block; margin-bottom:15px; border: 1px solid #222936;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-placeholder-container" style="display:none;"><div class="image-placeholder-icon">📷</div><h4>NOSE REFERENCE</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 4: FACES -->
+    <div id="step-faces" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketch-beginner-view')">← RETURN TO BEGINNER LIST</span></div>
+        <h2 class="section-title">Masterclass: Structural Face Geometry</h2>
+        <p class="section-subtitle">Proportional blueprints for balanced head structures.</p>
+        <div class="deep-container">
+            <div class="guide-text-panel">
+                <h3>Technical Breakdowns</h3>
+                <ul class="info-list">
+                    <li><strong>Step 1: The Loomis Circle</strong> Draw a perfect circle, then cut flat slices off the left and right sides to establish the side planes of the skull.</li>
+                    <li><strong>Step 2: The Proportional Cross</strong> Draw a vertical line straight down the center for symmetry, and a horizontal axis line through the middle for the eyes.</li>
+                    <li><strong>Step 3: Drop the Jaw Line</strong> Extend your lines downward from the circle's edges to map out the jawline and chin container box cleanly.</li>
+                </ul>
+                <h3>Pro Value Tips</h3>
+                <p style="color: #a0a5b5;">The distance from the hairline to the brow, the brow to the nose bottom, and the nose bottom to the chin should be exactly equal thirds.</p>
+            </div>
+            <div class="image-preview-card">
+                <img src="faces-reference.png" alt="Faces Reference Sketch" style="max-width:100%; max-height:300px; border-radius:8px; display:block; margin-bottom:15px; border: 1px solid #222936;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-placeholder-container" style="display:none;"><div class="image-placeholder-icon">📷</div><h4>FACES REFERENCE</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 5: BODIES -->
+    <div id="step-bodies" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketch-beginner-view')">← RETURN TO BEGINNER LIST</span></div>
+        <h2 class="section-title">Masterclass: Proportions & Body Maps</h2>
+        <p class="section-subtitle">Using structural head units to frame an accurate anatomy system.</p>
+        <div class="deep-container">
+            <div class="guide-text-panel">
+                <h3>Technical Breakdowns</h3>
+                <ul class="info-list">
+                    <li><strong>Step 1: The Head Metric</strong> Draw a single head shape. Use its exact vertical height as your primary measuring unit.</li>
+                    <li><strong>Step 2: The Torso Frame</strong> The nipples rest exactly 2 heads down, the belly button rests 3 heads down, and the hips settle at marker 4.</li>
+                    <li><strong>Step 3: Stick-Figure Scaffolding</strong> Map joint pivots (shoulders, elbows, knees) as simple dots connected by lines before wrapping skin volume over them.</li>
+                </ul>
+                <h3>Pro Value Tips</h3>
+                <p style="color: #a0a5b5;">An average standing human is precisely 7.5 to 8 heads tall. For high-impact action character drawings (like superhero or anime styles), stretching the legs out to make them 8.5 heads tall looks incredibly dynamic.</p>
+            </div>
+            <div class="image-preview-card">
+                <img src="bodies-reference.png" alt="Bodies Reference Sketch" style="max-width:100%; max-height:300px; border-radius:8px; display:block; margin-bottom:15px; border: 1px solid #222936;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-placeholder-container" style="display:none;"><div class="image-placeholder-icon">📷</div><h4>BODIES REFERENCE</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 6: HAIR -->
+    <div id="step-hair" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketch-beginner-view')">← RETURN TO BEGINNER LIST</span></div>
+        <h2 class="section-title">Masterclass: Flow & Hair Masses</h2>
+        <p class="section-subtitle">Shading complex organic groupings instead of flat strands.</p>
+        <div class="deep-container">
+            <div class="guide-text-panel">
+                <h3>Technical Breakdowns</h3>
+                <ul class="info-list">
+                    <li><strong>Step 1: Skull Cap Gap</strong> Never draw hair flat against the skull circle line. Leave a visible gap to account for natural hair volume and bulk.</li>
+                    <li><strong>Step 2: Thick Ribbon Blocks</strong> Cluster hair strands into thick, distinct ribbon shapes that flow from the root crown point.</li>
+                    <li><strong>Step 3: High-Contrast Valuing</strong> Shade heavily at the roots and the tip ends, leaving the center curve of each ribbon completely blank white to simulate a bright light reflection glare.</li>
+                </ul>
+                <h3>Pro Value Tips</h3>
+                <p style="color: #a0a5b5;">Always taper your strokes. Press hard at the start of a strand and lift your wrist quickly at the end to create sharp, realistic hair endpoints.</p>
+            </div>
+            <div class="image-preview-card">
+                <img src="hair-reference.png" alt="Hair Reference Sketch" style="max-width:100%; max-height:300px; border-radius:8px; display:block; margin-bottom:15px; border: 1px solid #222936;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-placeholder-container" style="display:none;"><div class="image-placeholder-icon">📷</div><h4>HAIR REFERENCE</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 7: PLACES -->
+    <div id="step-places" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketch-beginner-view')">← RETURN TO BEGINNER LIST</span></div>
+        <h2 class="section-title">Masterclass: Environmental Horizon Places</h2>
+        <p class="section-subtitle">Mastering linear one-point and two-point perspective grids.</p>
+        <div class="deep-container">
+            <div class="guide-text-panel">
+                <h3>Technical Breakdowns</h3>
+                <ul class="info-list">
+                    <li><strong>Step 1: The Horizon Line</strong> Draw a solid horizontal line across your canvas. This marks your viewer's eye level.</li>
+                    <li><strong>Step 2: Establish the Vanishing Point</strong> Place a bold dot right on that horizon line. Every horizontal line on your buildings must tilt straight toward this dot.</li>
+                    <li><strong>Step 3: Atmospheric Scale</strong> Draw background objects significantly smaller and with much lighter lines than your foreground elements to create instant depth.</li>
+                </ul>
+                <h3>Pro Value Tips</h3>
+                <p style="color: #a0a5b5;">To draw urban landscapes, use a strict ruler for vanishing perspective lines, but sketch organic natural details like trees freehand to balance the composition.</p>
+            </div>
+            <div class="image-preview-card">
+                <img src="places-reference.png" alt="Places Reference Sketch" style="max-width:100%; max-height:300px; border-radius:8px; display:block; margin-bottom:15px; border: 1px solid #222936;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-placeholder-container" style="display:none;"><div class="image-placeholder-icon">📷</div><h4>PLACES REFERENCE</h4></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- LEVEL 5: DEEP SUB-TIER: IMPROVERS VIEW     -->
+    <!-- ========================================== -->
+    <div id="sketch-improver-view" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('sketching-hub')">← BACK TO SKETCHING TRACK OPTIONS</span></div>
+        <h2 class="section-title">Value & Texture Adjustments</h2>
+        <p class="section-subtitle">Transitioning from flat line art to advanced three-dimensional realism.</p>
+        
+        <div class="grid-container">
+            <!-- Shading Improvement -->
+            <div class="card">
+                <span class="card-tag">LOG // 0A</span>
+                <h3>1. Master the Value Scale</h3>
+                <p>Stop utilizing finger smudging—the natural oils on your hands degrade paper texture over time and create muddy, flat gray patches. Instead, practice clean gradient cross-hatching and use tight paper blending stumps for smooth, cinematic skin values.</p>
+            </div>
+            <!-- Drawing Accuracy -->
+            <div class="card">
+                <span class="card-tag">LOG // 0B</span>
+                <h3>2. Advanced Drawing Form</h3>
+                <p>Train your brain to see shapes as three-dimensional objects rather than flat contours. Let the edge of an absolute dark shadow block meet a light field naturally to form borders, rather than relying on heavy dark outline borders.</p>
+            </div>
+            <!-- Layout Architecture -->
+            <div class="card">
+                <span class="card-tag">LOG // 0C</span>
+                <h3>3. Layout & Structure</h3>
+                <p>Always build your sketches from the inside out. Spend the first 10 minutes checking your skeletal grid layout and geometric alignment lines before committing to any fine details or heavy graphite work.</p>
+            </div>
+            <!-- Overall Sketching Integration -->
+            <div class="card card-wide">
+                <span class="card-tag">LOG // 0D</span>
+                <h3>4. Overall Sketch Execution</h3>
+                <p>To give an entire portrait absolute commanding presence, keep your midtones clean and balanced. Ensure your deepest 8B shadows anchor your main elements perfectly, while your bright highlights are kept entirely untouched white to let the canvas breathe.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEVEL 4: STIPPLING SYSTEM DETAILS VIEW     -->
+    <!-- ========================================== -->
+    <div id="stippling-deepview" class="view-section">
+        <div class="back-bar"><span class="back-link" onclick="showView('art-hub-menu')">← RETURN TO ART ARCHIVE LAYERS</span></div>
+        <h2 class="section-title">Stippling & Point Density Systems</h2>
+        <p class="section-subtitle">Technical blueprint for micro-point gradient distribution.</p>
+        
+        <div class="intro-block">
+            <strong>The Art of Point Frequency:</strong> Stippling replaces traditional pencil strokes with pure spatial dot density. By maintaining your pen or pencil at a strict vertical 90-degree angle, you generate perfect microscopic points. Grouping thousands of points into dense blocks builds incredible, deep shadow textures, while expanding the space between them generates realistic, silky smooth skin transitions.
+        </div>
+
+        <div class="intro-block" style="background-color: #1a1e29; border-color: #45f3ff;">
+            <strong>Required Tools for Stippling Mastery:</strong><br>
+            • Fine-Tip Pigment Liners (0.05mm to 0.1mm) for crisp, uniform micro-dots.<br>
+            • Hard-Graphite Mechanical Drafting Pencils for sharp, invisible layout blueprints.<br>
+            • Heavyweight Smooth Bristol Board Paper to prevent ink bleeding or texture tearing.
+        </div>
+
+        <div class="grid-container">
+            <div class="card card-wide" style="cursor: default;">
+                <h3>The Stippling Shading Matrix</h3>
+                <p>A single high-contrast portraits block requires tens of thousands of intentional hits. Density dictates depth: allow dots to nearly merge in absolute shadow fields, and scatter them cleanly as you approach the highlight zone.</p>
+            </div>
+            <!-- Swapped stippling coming soon message -->
+            <div class="card card-disabled" style="border: 1px dashed #ff4545;">
+                <h3>Stippling Gallery Archive</h3>
+                <p style="color: #ff4545; font-weight: bold; margin-top: 20px; text-align: center;">CONTENT IS BEING CREATED, STAY TUNED</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SYSTEM VIEWS CONTROLLER JAVASCRIPT ENGINE  -->
+    <!-- ========================================== -->
+    <script>
+        function showView(viewId) {
+            const sections = document.querySelectorAll('.view-section');
+            sections.forEach(sec => {
+                sec.classList.remove('view-active');
+            });
+            
+            const targetSection = document.getElementById(viewId);
+            if (targetSection) {
+                targetSection.classList.add('view-active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+
+</body>
+</html>
